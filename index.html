@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:white;
+}
+
+.container{
+    width:90%;
+    max-width:650px;
+    text-align:center;
+}
+
+.logo{
+    font-size:70px;
+    font-weight:bold;
+    margin-bottom:30px;
+}
+
+.logo span:nth-child(1){color:#4285F4;}
+.logo span:nth-child(2){color:#EA4335;}
+.logo span:nth-child(3){color:#FBBC05;}
+.logo span:nth-child(4){color:#4285F4;}
+.logo span:nth-child(5){color:#34A853;}
+.logo span:nth-child(6){color:#EA4335;}
+
+.search-box{
+    width:100%;
+    border:1px solid #dfe1e5;
+    border-radius:30px;
+    padding:15px 20px;
+    font-size:20px;
+    text-align:left;
+    box-sizing:border-box;
+    box-shadow:0 1px 6px rgba(32,33,36,.15);
+}
+
+.cursor{
+    animation:blink .8s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+<span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+</div>
+
+<div class="search-box">
+
+<span id="typing" style="font-family: 'Times New Roman', serif;"></span>
+</div>
+
+</div>
+
+<script>
+
+const text = "guess who's birthday in 30th August😁😘🥰🥰🤭🤭";
+const typing = document.getElementById("typing");
+
+let i = 0;
+
+function typeText(){
+
+    if(i < text.length){
+        typing.textContent += text.charAt(i);
+        i++;
+        setTimeout(typeText,100); // typing speed
+    }
+
+    else{
+
+        // Wait after typing is finished
+        setTimeout(() => {
+
+            // Redirect to your page
+            window.location.href = "surprise1.html";
+
+        },1500);
+
+    }
+
+}
+
+window.onload = typeText;
+
+</script>
+
+</body>
+</html>
